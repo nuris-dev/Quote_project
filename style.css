@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+
+:root {
+  --navy: #12263f;
+  --navy-2: #1d3a5f;
+  --blue: #2b5a9a;
+  --sky: #eaf1f8;
+  --muted: #9fb2c9;
+  --accent: #f4a62a;
+  --heart: #ff6b81;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(160deg, #dbe9fb 0%, var(--sky) 45%, #fdf1dc 100%);
+  background-attachment: fixed;
+  color: #fff;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  padding: 28px 20px 16px;
+}
+
+.wrap { width: min(680px, 100%); display: flex; flex-direction: column; gap: 20px; }
+
+/* ---------- карточка цитаты ---------- */
+.card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--blue) 100%);
+  border-radius: 28px;
+  padding: 36px 40px 36px;
+  box-shadow: 0 20px 50px rgba(18, 38, 63, 0.22);
+}
+
+h1 {
+  margin: 0; font-size: 15px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+}
+
+.mark { font-size: 96px; line-height: 0.8; height: 56px; margin-top: 28px; font-weight: 800; color: var(--accent); }
+
+#quote-text { margin: 12px 0 18px; font-size: 28px; font-weight: 600; line-height: 1.4; min-height: 3em; }
+#quote-author { margin: 0 0 28px; font-size: 17px; font-weight: 800; color: var(--accent); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+button {
+  padding: 12px 22px; border-radius: 14px; font: inherit; font-weight: 800;
+  cursor: pointer; transition: filter 0.15s, transform 0.15s, background 0.15s;
+}
+button:disabled { opacity: 0.5; cursor: wait; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.primary { border: none; background: var(--accent); color: var(--navy); }
+.primary:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+
+.ghost { border: 1.5px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); color: #fff; }
+.ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+#fav-btn.saved { background: var(--heart); border-color: var(--heart); color: #fff; }
+
+.error {
+  margin: 18px 0 0; padding: 10px 12px; border-radius: 12px;
+  background: #5a2430; color: #ffd9d9; font-size: 14px;
+}
+.error:empty { display: none; }
+
+/* ---------- избранное ---------- */
+.favs {
+  background: #fff; color: var(--navy); border-radius: 24px; padding: 22px 26px;
+  box-shadow: 0 12px 30px rgba(18, 38, 63, 0.1);
+}
+.favs-head { display: flex; align-items: center; gap: 10px; }
+.favs h2 { margin: 0; font-size: 18px; }
+.count {
+  background: var(--heart); color: #fff; font-size: 12px; font-weight: 800;
+  min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; display: grid; place-items: center;
+}
+.fav-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.fav-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #e3eaf2; }
+.fav-item .body { flex: 1; }
+.fav-item .q { margin: 0 0 3px; line-height: 1.45; }
+.fav-item .a { margin: 0; font-size: 13px; font-weight: 800; color: #c98412; }
+.fav-item .rm {
+  border: none; background: none; padding: 2px 8px; font-size: 22px; line-height: 1;
+  color: #b3bfcc; border-radius: 8px;
+}
+.fav-item .rm:hover { color: #c0392b; background: #fdecea; }
+.fav-empty { margin: 10px 0 0; color: #6a7b90; font-size: 14px; }
+.fav-empty.hidden { display: none; }
+
+.footnote { padding-top: 18px; font-size: 13px; color: #6a7b90; }
+.footnote a { color: var(--navy-2); }
+
+@media (max-width: 560px) {
+  .card { padding: 28px 24px; }
+  #quote-text { font-size: 22px; }
+  .favs { padding: 18px; }
+}

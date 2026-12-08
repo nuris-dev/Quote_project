@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlgVglxBEFJaDS7qK_1uLzICVg1qOHkn0gGLaCfWPJ9nJOJuJ88IoHN4Bj&s=10" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Random Quote Generator</h1>
+
+      <div class="mark" aria-hidden="true">“</div>
+      <p id="quote-text">Loading...</p>
+      <p id="quote-author">—</p>
+
+      <div class="actions">
+        <button id="btn" class="primary">New Quote</button>
+        <button id="fav-btn" class="ghost" aria-pressed="false">♡ Save</button>
+        <button id="copy-btn" class="ghost">Copy</button>
+      </div>
+
+      <p id="error" class="error"></p>
+    </section>
+
+    <section class="favs">
+      <div class="favs-head">
+        <h2>♥ Favorites</h2>
+        <span id="fav-count" class="count">0</span>
+      </div>
+      <ul id="fav-list" class="fav-list"></ul>
+      <p id="fav-empty" class="fav-empty">No favorites yet. Press “Save” on a quote you like.</p>
+    </section>
+  </main>
+
+  <footer class="footnote">
+    Data: <a href="https://dummyjson.com/docs/quotes" target="_blank" rel="noreferrer">DummyJSON</a> (no API key required)
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
